@@ -1,0 +1,68 @@
+[
+  {
+    "id": "brick-triceratops",
+    "name": "Brick Triceratops",
+    "type": "monster",
+    "attribute": "Tantrum",
+    "rarity": "Rare",
+    "pwr": 40,
+    "shield": 15,
+    "image": "cards/brick-triceratops.png",
+    "text": "Heavy plate shield reduces incoming damage by 15."
+  },
+  {
+    "id": "cloud-mane-pegasus",
+    "name": "Cloud-Mane Pegasus",
+    "type": "monster",
+    "attribute": "Soggy",
+    "rarity": "Uncommon",
+    "pwr": 30,
+    "shield": 10,
+    "image": "cards/cloud-mane-pegasus.png",
+    "text": "Light on its hooves with a 10-point shield."
+  },
+  {
+    "id": "mossy-frog",
+    "name": "Mossy Frog",
+    "type": "monster",
+    "attribute": "Soggy",
+    "rarity": "Common",
+    "pwr": 15,
+    "shield": 5,
+    "image": "cards/mossy-frog.png",
+    "text": "Quick bench-to-playpen opener."
+  },
+  {
+    "id": "puddle-otter",
+    "name": "Puddle Otter",
+    "type": "monster",
+    "attribute": "Soggy",
+    "rarity": "Common",
+    "pwr": 20,
+    "shield": 5,
+    "image": "cards/puddle-otter.png",
+    "text": "Plays well alongside Dream swaps."
+  },
+  {
+    "id": "sweet-dream",
+    "name": "Sweet Dream",
+    "type": "dream",
+    "attribute": "Dream",
+    "rarity": "Common",
+    "pwr": 0,
+    "shield": 0,
+    "image": "cards/sweet-dream.png",
+    "text": "Swap your Playpen critter with a Ball Pit critter, or shield your Playpen from an Uh-Oh."
+  },
+  {
+    "id": "mirror-uh-oh",
+    "name": "Mirror Uh-Oh",
+    "type": "uh-oh",
+    "attribute": "Uh-Oh",
+    "rarity": "Rare",
+    "pwr": 0,
+    "shield": 0,
+    "image": "cards/mirror-uh-oh.png",
+    "text": "Choose One: Effect Mirror or Damage Mirror."
+  }
+]

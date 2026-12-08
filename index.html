@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Playpen & Ball Pit — Card Playtest</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #14171f; color: #f3f5f8; padding: 14px; }
+    .board { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .side { background: #1e2430; border: 1px solid #323b4e; border-radius: 12px; padding: 12px; }
+    .side-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .hp-pill { background: #293244; border: 1px solid #495775; padding: 6px 12px; border-radius: 999px; font-weight: 700; }
+    .zones { display: grid; grid-template-columns: 180px 1fr; gap: 12px; align-items: start; }
+    .playpen-box { background: #27222c; border: 2px dashed #f59e0b; border-radius: 10px; padding: 8px; min-height: 155px; }
+    .ballpit-box { background: #1b2a32; border: 2px dashed #38bdf8; border-radius: 10px; padding: 8px; min-height: 155px; }
+    .zone-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; opacity: 0.9; }
+    .ballpit-slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .slot { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; min-height: 118px; padding: 6px; display: flex; flex-direction: column; justify-content: space-between; }
+    .card { background: #2a3344; border: 1px solid #536485; border-radius: 8px; padding: 8px; font-size: 12px; }
+    .card.attr-tantrum { border-color: #fb7185; }
+    .card.attr-soggy { border-color: #34d399; }
+    .card.attr-dream { border-color: #c084fc; }
+    .card.attr-uh-oh { border-color: #fbbf24; }
+    .card img { width: 100%; height: 64px; object-fit: cover; border-radius: 5px; margin-bottom: 5px; display: block; }
+    .card-title { font-weight: 700; margin-bottom: 3px; }
+    .stats { display: flex; justify-content: space-between; font-size: 11px; opacity: 0.9; margin-bottom: 4px; }
+    .center-bar { background: #232938; border: 1px solid #3c465c; border-radius: 10px; padding: 10px 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+    .actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    button { background: #3b82f6; color: #fff; border: none; border-radius: 7px; padding: 6px 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    button.secondary { background: #374151; }
+    button.warn { background: #d97706; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .hand { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 8px; }
+    .log { background: #10131a; border: 1px solid #2b3242; border-radius: 8px; padding: 8px 10px; font-size: 12px; max-height: 110px; overflow-y: auto; }
+    .log div { margin-bottom: 3px; }
+  </style>
+</head>
+<body>
+  <div class="board">
+    <div class="side" id="opp-side"></div>
+
+    <div class="center-bar">
+      <div class="actions">
+        <button id="btn-attack">Attack Playpen</button>
+        <button id="btn-dream-swap" class="secondary">Dream Swap (Playpen ↔ Ball Pit)</button>
+        <button id="btn-mirror-effect" class="warn">Uh-Oh: Effect Mirror</button>
+        <button id="btn-mirror-dmg" class="warn">Uh-Oh: Damage Mirror</button>
+        <button id="btn-reset" class="secondary">Reset Playtest</button>
+      </div>
+      <div id="status-note" style="font-size:12px; color:#fbbf24;">Ready to playtest</div>
+    </div>
+
+    <div class="side" id="you-side"></div>
+
+    <div>
+      <div class="zone-label">Your Hand</div>
+      <div class="hand" id="hand"></div>
+    </div>
+
+    <div class="log" id="log"></div>
+  </div>
+
+  <script>
+    let catalog = [];
+    const state = {
+      you: { hp: 100, playpen: null, ballPit: [], hand: [], mirrorMode: null, dreamShield: false },
+      opp: { hp: 100, playpen: null, ballPit: [], hand: [], mirrorMode: null, dreamShield: false }
+    };
+
+    function logMsg(msg) {
+      const el = document.getElementById("log");
+      const line = document.createElement("div");
+      line.textContent = "• " + msg;
+      el.prepend(line);
+    }
+
+    function cloneCard(c) {
+      return { ...c, uid: c.id + "-" + Math.random().toString(36).slice(2, 7) };
+    }
+
+    function renderCard(card, extraButtons = []) {
+      const div = document.createElement("div");
+      div.className = `card attr-${(card.attribute || "").toLowerCase()}`;
+      const imgHtml = card.image
+        ? `<img src="${card.image}" alt="${card.name}" onerror="this.style.display='none'" />`
+        : "";
+      div.innerHTML = `
+        ${imgHtml}
+        <div class="card-title">${card.name}</div>
+        <div class="stats">
+          <span>PWR: ${card.pwr ?? 0}</span>
+          <span>SHD: ${card.shield ?? 0}</span>
+        </div>
+        <div style="opacity:0.8; font-size:11px; margin-bottom:5px;">${card.text || ""}</div>
+      `;
+      const btnRow = document.createElement("div");
+      btnRow.className = "actions";
+      for (const b of extraButtons) {
+        const btn = document.createElement("button");
+        btn.textContent = b.label;
+        if (b.className) btn.className = b.className;
+        btn.onclick = b.onClick;
+        btnRow.appendChild(btn);
+      }
+      div.appendChild(btnRow);
+      return div;
+    }
+
+    function renderSide(containerId, label, playerKey) {
+      const p = state[playerKey];
+      const el = document.getElementById(containerId);
+      el.innerHTML = `
+        <div class="side-header">
+          <strong>${label}</strong>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span style="font-size:12px; opacity:0.85;">Mirror: ${p.mirrorMode || "None"} | Dream Guard: ${p.dreamShield ? "Yes" : "No"}</span>
+            <span class="hp-pill">HP: ${p.hp} / 100</span>
+          </div>
+        </div>
+        <div class="zones">
+          <div class="playpen-box">
+            <div class="zone-label">The Playpen (1)</div>
+            <div class="slot" id="${playerKey}-playpen"></div>
+          </div>
+          <div class="ballpit-box">
+            <div class="zone-label">The Ball Pit (${p.ballPit.length}/3)</div>
+            <div class="ballpit-slots" id="${playerKey}-ballpit"></div>
+          </div>
+        </div>
+      `;
+
+      const penEl = document.getElementById(`${playerKey}-playpen`);
+      if (p.playpen) {
+        penEl.appendChild(renderCard(p.playpen));
+      } else {
+        penEl.innerHTML = `<span style="opacity:0.45; font-size:11px;">Empty Playpen</span>`;
+      }
+
+      const pitEl = document.getElementById(`${playerKey}-ballpit`);
+      for (let i = 0; i < 3; i++) {
+        const slot = document.createElement("div");
+        slot.className = "slot";
+        if (p.ballPit[i]) {
+          const btns = playerKey === "you" ? [{
+            label: "To Playpen",
+            onClick: () => moveBallPitToPlaypen("you", i)
+          }] : [];
+          slot.appendChild(renderCard(p.ballPit[i], btns));
+        } else {
+          slot.innerHTML = `<span style="opacity:0.35; font-size:11px;">Ball Pit Slot ${i + 1}</span>`;
+        }
+        pitEl.appendChild(slot);
+      }
+    }
+
+    function renderHand() {
+      const handEl = document.getElementById("hand");
+      handEl.innerHTML = "";
+      state.you.hand.forEach((card, idx) => {
+        const btns = [];
+        if (card.type === "monster") {
+          btns.push({ label: "Playpen", onClick: () => playMonster(idx, "playpen") });
+          btns.push({ label: "Ball Pit", className: "secondary", onClick: () => playMonster(idx, "ballpit") });
+        } else if (card.type === "dream") {
+          btns.push({ label: "Dream Guard", onClick: () => useDreamGuard(idx) });
+          btns.push({ label: "Swap", className: "secondary", onClick: () => useDreamSwapFromHand(idx) });
+        } else if (card.type === "uh-oh") {
+          btns.push({ label: "Effect Mirror", className: "warn", onClick: () => useMirror(idx, "Effect") });
+          btns.push({ label: "Damage Mirror", className: "warn", onClick: () => useMirror(idx, "Damage") });
+        }
+        handEl.appendChild(renderCard(card, btns));
+      });
+    }
+
+    function render() {
+      renderSide("opp-side", "Opponent", "opp");
+      renderSide("you-side", "You", "you");
+      renderHand();
+    }
+
+    function playMonster(handIndex, targetZone) {
+      const card = state.you.hand[handIndex];
+      if (!card) return;
+      if (targetZone === "playpen") {
+        if (state.you.playpen) {
+          logMsg("Your Playpen already has an active critter.");
+          return;
+        }
+        state.you.hand.splice(handIndex, 1);
+        state.you.playpen = card;
+        logMsg(`${card.name} entered Your Playpen.`);
+      } else {
+        if (state.you.ballPit.length >= 3) {
+          logMsg("Your Ball Pit is full (max 3).");
+          return;
+        }
+        state.you.hand.splice(handIndex, 1);
+        state.you.ballPit.push(card);
+        logMsg(`${card.name} tumbled into Your Ball Pit.`);
+      }
+      render();
+    }
+
+    function moveBallPitToPlaypen(playerKey, pitIndex) {
+      const p = state[playerKey];
+      if (p.playpen) {
+        logMsg("Playpen is occupied—use a Dream swap to switch.");
+        return;
+      }
+      const [chosen] = p.ballPit.splice(pitIndex, 1);
+      p.playpen = chosen;
+      logMsg(`${chosen.name} moved from Ball Pit to Playpen.`);
+      render();
+    }
+
+    function dreamSwap(playerKey) {
+      const p = state[playerKey];
+      if (!p.playpen || p.ballPit.length === 0) {
+        logMsg("Need both a Playpen critter and at least 1 Ball Pit critter to swap.");
+        return;
+      }
+      const oldActive = p.playpen;
+      p.playpen = p.ballPit.shift();
+      p.ballPit.push(oldActive);
+      logMsg(`Dream swap: ${p.playpen.name} entered Playpen, ${oldActive.name} went to Ball Pit.`);
+      render();
+    }
+
+    function useDreamSwapFromHand(idx) {
+      state.you.hand.splice(idx, 1);
+      dreamSwap("you");
+    }
+
+    function useDreamGuard(idx) {
+      state.you.hand.splice(idx, 1);
+      state.you.dreamShield = true;
+      logMsg("Dream Guard active: protects against incoming Uh-Oh effects.");
+      render();
+    }
+
+    function useMirror(idx, mode) {
+      state.you.hand.splice(idx, 1);
+      state.you.mirrorMode = mode;
+      logMsg(`Mirror Uh-Oh set to ${mode} Mirror.`);
+      render();
+    }
+
+    function resolveAttack() {
+      const atk = state.you.playpen;
+      const def = state.opp.playpen;
+      if (!atk || !def) {
+        logMsg("Both You and Opponent need a critter in The Playpen to attack.");
+        return;
+      }
+
+      const incoming = Math.max(0, (atk.pwr || 0) - (def.shield || 0));
+      const defPwr = def.pwr || 0;
+
+      if (incoming > defPwr) {
+        logMsg(`${atk.name} (${incoming} after shield) beat ${def.name} (${defPwr} PWR)! Defender KO'd.`);
+        state.opp.playpen = null;
+      } else if (incoming === defPwr) {
+        logMsg(`Tie (${incoming} vs ${defPwr} PWR)! Both ${atk.name} and ${def.name} are KO'd with 0 recoil.`);
+        state.you.playpen = null;
+        state.opp.playpen = null;
+      } else {
+        const recoil = defPwr - incoming;
+        state.you.playpen = null;
+        if (state.you.mirrorMode === "Damage") {
+          state.you.mirrorMode = null;
+          state.opp.hp = Math.max(0, state.opp.hp - recoil);
+          logMsg(`Damage Mirror reflected ${recoil} recoil back to Opponent (${state.opp.hp} HP)!`);
+        } else {
+          state.you.hp = Math.max(0, state.you.hp - recoil);
+          logMsg(`${atk.name} (${incoming}) fell short of ${def.name} (${defPwr} PWR)! Attacker KO'd and you took ${recoil} recoil (${state.you.hp} HP).`);
+        }
+      }
+      render();
+    }
+
+    function setupMatch() {
+      state.you = {
+        hp: 100,
+        playpen: cloneCard(catalog[0]),
+        ballPit: [cloneCard(catalog[2]), cloneCard(catalog[3])],
+        hand: [cloneCard(catalog[1]), cloneCard(catalog[4]), cloneCard(catalog[5])],
+        mirrorMode: null,
+        dreamShield: false
+      };
+      state.opp = {
+        hp: 100,
+        playpen: cloneCard(catalog[1]),
+        ballPit: [cloneCard(catalog[2])],
+        hand: [],
+        mirrorMode: null,
+        dreamShield: false
+      };
+      document.getElementById("log").innerHTML = "";
+      logMsg("New playtest match started at 100 HP each.");
+      render();
+    }
+
+    document.getElementById("btn-attack").onclick = resolveAttack;
+    document.getElementById("btn-dream-swap").onclick = () => dreamSwap("you");
+    document.getElementById("btn-mirror-effect").onclick = () => {
+      state.you.mirrorMode = "Effect";
+      logMsg("Mirror Uh-Oh set to Effect Mirror.");
+      render();
+    };
+    document.getElementById("btn-mirror-dmg").onclick = () => {
+      state.you.mirrorMode = "Damage";
+      logMsg("Mirror Uh-Oh set to Damage Mirror.");
+      render();
+    };
+    document.getElementById("btn-reset").onclick = setupMatch;
+
+    fetch("cards.json")
+      .then(r => r.json())
+      .then(data => {
+        catalog = data;
+        setupMatch();
+      });
+  </script>
+</body>
+</html>

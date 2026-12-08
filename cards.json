@@ -64,5 +64,15 @@
     "shield": 0,
     "image": "cards/mirror-uh-oh.png",
     "text": "Choose One: Effect Mirror or Damage Mirror."
-  }
-]
+  },
+{
+    "id": "raccardo-the-bandit-king",
+    "name": "Raccardo the Bandit King",
+    "type": "monster",
+    "attribute": "Tantrum",
+    "rarity": "Rare",
+    "pwr": 35,
+    "shield": 10,
+    "image": "Raccardo-the-bandit-king",
+    "text": "Plushie bandit boss ready for The Playpen or The Ball Pit."
+  }]

@@ -8,13 +8,16 @@ os.chdir(BASE_DIR)
 
 
 def resolve_port() -> int:
-    raw_port = os.environ.get("PORT", "8000").strip()
-    try:
-        port = int(raw_port)
-        return port if 1 <= port <= 65535 else 8000
-    except ValueError:
-        return 25278
-
+    for var in ("SERVER_PORT", "APP_PORT", "PORT", "BOT_HOSTING_PORT"):
+        raw = os.environ.get(var, "").strip()
+        if raw:
+            try:
+                port = int(raw)
+                if 1 <= port <= 65535:
+                    return port
+            except ValueError:
+                pass
+    return 25278
 
 class BoardHTTPServer(socketserver.TCPServer):
     allow_reuse_address = True

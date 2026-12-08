@@ -1,47 +1,201 @@
 [
   {
-    "id": "brick-triceratops",
-    "name": "Brick Triceratops",
+    "id": "blue-heeler-pup",
+    "name": "Blue Heeler Pup",
     "type": "monster",
     "attribute": "Tantrum",
-    "rarity": "Rare",
-    "pwr": 40,
-    "shield": 15,
-    "image": "cards/brick-triceratops.png",
-    "text": "Heavy plate shield reduces incoming damage by 15."
-  },
-  {
-    "id": "cloud-mane-pegasus",
-    "name": "Cloud-Mane Pegasus",
-    "type": "monster",
-    "attribute": "Soggy",
-    "rarity": "Uncommon",
-    "pwr": 30,
-    "shield": 10,
-    "image": "cards/cloud-mane-pegasus.png",
-    "text": "Light on its hooves with a 10-point shield."
-  },
-  {
-    "id": "mossy-frog",
-    "name": "Mossy Frog",
-    "type": "monster",
-    "attribute": "Soggy",
     "rarity": "Common",
-    "pwr": 15,
-    "shield": 5,
-    "image": "cards/mossy-frog.png",
-    "text": "Quick bench-to-playpen opener."
+    "pwr": 25,
+    "shield": 10,
+    "image": "Blue-Heeler-Pup",
+    "text": "Herding plushie pup ready to hustle in The Playpen or The Ball Pit."
   },
   {
-    "id": "puddle-otter",
-    "name": "Puddle Otter",
+    "id": "bubble-seal",
+    "name": "Bubble Seal",
     "type": "monster",
     "attribute": "Soggy",
     "rarity": "Common",
     "pwr": 20,
+    "shield": 15,
+    "image": "Bubble-Seal",
+    "text": "Bouncy sea-plush that pops right into The Ball Pit."
+  },
+  {
+    "id": "buttercup-lamb",
+    "name": "Buttercup Lamb",
+    "type": "monster",
+    "attribute": "Dream",
+    "rarity": "Common",
+    "pwr": 20,
+    "shield": 15,
+    "image": "Buttercup-Lamb",
+    "text": "Soft meadow lamb that keeps spirits light in The Playpen."
+  },
+  {
+    "id": "cloud-mane-unicorn",
+    "name": "Cloud-Mane Unicorn",
+    "type": "monster",
+    "attribute": "Dream",
+    "rarity": "Rare",
+    "pwr": 35,
+    "shield": 15,
+    "image": "Cloud-Mane-Unicorn",
+    "text": "Drifts over The Ball Pit with a fluffy cloud mane."
+  },
+  {
+    "id": "cotton-tail-bunny",
+    "name": "Cotton-Tail Bunny",
+    "type": "monster",
+    "attribute": "Dream",
+    "rarity": "Common",
+    "pwr": 20,
+    "shield": 10,
+    "image": "Cotton-Tail-Bunny",
+    "text": "Quick little hopper built for fast swaps."
+  },
+  {
+    "id": "fluffy-cloud-kitten",
+    "name": "Fluffy Cloud Kitten",
+    "type": "monster",
+    "attribute": "Dream",
+    "rarity": "Uncommon",
+    "pwr": 25,
+    "shield": 10,
+    "image": "Fluffy-Cloud-Kitten",
+    "text": "Weightless cloud-fur kitten that lands softly anywhere."
+  },
+  {
+    "id": "glow-in-the-dark-bat",
+    "name": "Glow-in-the-Dark Bat",
+    "type": "monster",
+    "attribute": "Uh-Oh",
+    "rarity": "Uncommon",
+    "pwr": 30,
     "shield": 5,
-    "image": "cards/puddle-otter.png",
-    "text": "Plays well alongside Dream swaps."
+    "image": "Glow-in-the-dark-bat",
+    "text": "Lights up late-night playtests with eerie glow energy."
+  },
+  {
+    "id": "honeybee-bear",
+    "name": "HoneyBee Bear",
+    "type": "monster",
+    "attribute": "Tantrum",
+    "rarity": "Uncommon",
+    "pwr": 30,
+    "shield": 10,
+    "image": "HoneyBee-Bear",
+    "text": "Sweet-and-spiky honey bear buzzing through The Playpen."
+  },
+  {
+    "id": "marshmallow-pup",
+    "name": "Marshmallow Pup",
+    "type": "monster",
+    "attribute": "Dream",
+    "rarity": "Common",
+    "pwr": 15,
+    "shield": 20,
+    "image": "Marshmallow-Pup",
+    "text": "Squishy toasted pup that cushions big hits."
+  },
+  {
+    "id": "moonbeam-fox",
+    "name": "Moonbeam Fox",
+    "type": "monster",
+    "attribute": "Dream",
+    "rarity": "Rare",
+    "pwr": 35,
+    "shield": 10,
+    "image": "Moonbeam-Fox",
+    "text": "Sleek night-fox gliding silently across the board."
+  },
+  {
+    "id": "pearl-tusk-walrus",
+    "name": "Pearl-Tusk Walrus",
+    "type": "monster",
+    "attribute": "Soggy",
+    "rarity": "Rare",
+    "pwr": 35,
+    "shield": 20,
+    "image": "Pearl-Tusk-Walrus",
+    "text": "Heavyweight soggy bruiser built to hold The Playpen."
+  },
+  {
+    "id": "raindrop-axolotl",
+    "name": "Raindrop Axolotl",
+    "type": "monster",
+    "attribute": "Soggy",
+    "rarity": "Uncommon",
+    "pwr": 25,
+    "shield": 15,
+    "image": "Raindrop-Axolotl",
+    "text": "Frilly water-plush splashing right into The Ball Pit."
+  },
+  {
+    "id": "sleepy-moth",
+    "name": "Sleepy Moth",
+    "type": "monster",
+    "attribute": "Dream",
+    "rarity": "Common",
+    "pwr": 15,
+    "shield": 15,
+    "image": "Sleepy-moth",
+    "text": "Drowsy flutter-plush drawn to calm Dream plays."
+  },
+  {
+    "id": "snoozy-forest-spirit",
+    "name": "Snoozy Forest Spirit",
+    "type": "monster",
+    "attribute": "Dream",
+    "rarity": "Rare",
+    "pwr": 30,
+    "shield": 20,
+    "image": "Snoozy-Forest-Spirit",
+    "text": "Ancient woodland plushie snoozing peacefully on the bench."
+  },
+  {
+    "id": "sugar-glider-puff",
+    "name": "Sugar Glider Puff",
+    "type": "monster",
+    "attribute": "Dream",
+    "rarity": "Uncommon",
+    "pwr": 25,
+    "shield": 10,
+    "image": "Sugar-Glider-Puff",
+    "text": "Glides straight from The Ball Pit into The Playpen."
+  },
+  {
+    "id": "sunbeam-lion",
+    "name": "Sunbeam Lion",
+    "type": "monster",
+    "attribute": "Tantrum",
+    "rarity": "Rare",
+    "pwr": 40,
+    "shield": 10,
+    "image": "Sunbeam-Lion",
+    "text": "Warm golden mane with serious Playpen bite."
+  },
+  {
+    "id": "sunny-duckling",
+    "name": "Sunny Duckling",
+    "type": "monster",
+    "attribute": "Soggy",
+    "rarity": "Common",
+    "pwr": 20,
+    "shield": 10,
+    "image": "Sunny-Duckling",
+    "text": "Cheerful little duckling waddling between pond and playpen."
+  },
+  {
+    "id": "tidepool-narwhal",
+    "name": "Tidepool Narwhal",
+    "type": "monster",
+    "attribute": "Soggy",
+    "rarity": "Uncommon",
+    "pwr": 30,
+    "shield": 15,
+    "image": "Tidepool-Narwhal",
+    "text": "Pointy-horned sea plushie charging straight ahead."
   },
   {
     "id": "sweet-dream",
@@ -65,7 +219,7 @@
     "image": "cards/mirror-uh-oh.png",
     "text": "Choose One: Effect Mirror or Damage Mirror."
   },
-{
+  {
     "id": "raccardo-the-bandit-king",
     "name": "Raccardo the Bandit King",
     "type": "monster",
@@ -74,5 +228,61 @@
     "pwr": 35,
     "shield": 10,
     "image": "Raccardo-the-bandit-king",
-    "text": "Plushie bandit boss ready for The Playpen or The Ball Pit."
-  }]
+    "text": "steals two stars upon win"
+  },
+  {
+    "id": "blocky-hedgehog",
+    "name": "Blocky Hedgehog",
+    "type": "monster",
+    "attribute": "Tantrum",
+    "rarity": "Common",
+    "pwr": 25,
+    "shield": 10,
+    "image": "Blocky-Hedgehog",
+    "text": "Spiky block-plushie bristling in The Playpen."
+  },
+  {
+    "id": "brick-beaver",
+    "name": "Brick Beaver",
+    "type": "monster",
+    "attribute": "Soggy",
+    "rarity": "Uncommon",
+    "pwr": 30,
+    "shield": 15,
+    "image": "Brick-Beaver",
+    "text": "Builds sturdy dam defenses for The Ball Pit and Playpen."
+  },
+  {
+    "id": "brick-dragon",
+    "name": "Brick Dragon",
+    "type": "monster",
+    "attribute": "Tantrum",
+    "rarity": "Rare",
+    "pwr": 40,
+    "shield": 15,
+    "image": "Brick-Dragon",
+    "text": "Towering block-dragon bringing heavy Playpen pressure."
+  },
+  {
+    "id": "brick-triceratops",
+    "name": "Brick Triceratops",
+    "type": "monster",
+    "attribute": "Tantrum",
+    "rarity": "Rare",
+    "pwr": 40,
+    "shield": 15,
+    "image": "Brick-Triceratops",
+    "text": "Heavy plate shield reduces incoming damage by 15."
+  },
+  {
+    "id": "brick-turtle",
+    "name": "Brick Turtle",
+    "type": "monster",
+    "attribute": "Soggy",
+    "rarity": "Uncommon",
+    "pwr": 20,
+    "shield": 20,
+    "image": "Brick-Turtle",
+    "text": "Tucked inside a tough block shell that shrugs off hits."
+  }
+]

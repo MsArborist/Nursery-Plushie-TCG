@@ -13,7 +13,7 @@ def resolve_port() -> int:
         port = int(raw_port)
         return port if 1 <= port <= 65535 else 8000
     except ValueError:
-        return 8000
+        return 25278
 
 
 class BoardHTTPServer(socketserver.TCPServer):
